@@ -1022,7 +1022,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 }
 .zone__media:hover img { transform: scale(1.035); filter: grayscale(0.1) contrast(1.02) brightness(1.06); }
 
-/* Заглушка вместо фото зала: звёздное небо и лимб Марса */
+/* Заглушка вместо фото зала: звёздное небо и тёплое марсианское свечение */
 .zone__ph {
   position: absolute;
   inset: 0;
@@ -1034,19 +1034,6 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
     radial-gradient(70% 55% at 50% 18%, rgba(242, 84, 45, 0.16) 0%, rgba(242, 84, 45, 0) 65%),
     radial-gradient(100% 80% at 50% 20%, #1a0f0c 0%, #0b0706 58%, #060404 100%);
   transition: transform 1.1s var(--ease);
-}
-.zone__ph::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 64%;
-  width: 150%;
-  aspect-ratio: 2.8 / 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(120% 160% at 38% 6%, #ffb38f 0%, #f2542d 14%, #c23f1f 30%, #8c2b16 48%, #4a120a 72%, #220806 100%);
-  box-shadow: 0 -10px 70px rgba(242, 84, 45, 0.28);
-  pointer-events: none;
 }
 .zone__ph::before {
   content: attr(data-frame);
