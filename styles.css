@@ -1299,7 +1299,8 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #ff9a6b 0%, #d24a25 24%, #8c2b16 52%, #4a120a 76%, #200705 100%);
+  background: url("img/mars-globe.jpg?v=20261221") 56% 44% / 122% no-repeat;
+  filter: saturate(1.32) contrast(1.04) sepia(0.08) hue-rotate(-8deg) brightness(0.98);
   box-shadow: 0 0 120px rgba(242, 84, 45, 0.22);
   outline: 1px solid rgba(242, 230, 216, 0.12);
   outline-offset: 28px;
@@ -1507,7 +1508,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
     left: 50%; top: 58px; right: auto; bottom: auto;
     width: 270px; height: 270px;
     transform: translateX(-50%);
-    outline-offset: 16px; opacity: 0.64;
+    outline-offset: 16px; opacity: 0.82;
   }
   #booking .label { color: var(--paper); }
   .zones > .zone:nth-child(2) { border-bottom: 0; }
