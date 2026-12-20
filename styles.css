@@ -444,27 +444,43 @@ body.loaded .anim { opacity: 1; transform: none; }
   pointer-events: none;
 }
 
-/* Заглушка «фото зала»: марсианская поверхность, растущая кругом из-под букв */
+/* Реальное фото Марса на фоне баннера (NASA/USGS, мозаика Viking 1).
+   На десктопе планета видна сразу; при скролле тает, уступая место порталу. */
+.hero__mars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__mars::before {
+  content: "";
+  position: absolute;
+  top: 54%;
+  right: -11vmin;
+  width: clamp(480px, 76vmin, 860px);
+  aspect-ratio: 1 / 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: url("img/mars-globe.jpg?v=20261221") 52% 44% / 114% no-repeat;
+  filter: saturate(1.28) contrast(1.06) sepia(0.12) hue-rotate(-8deg) brightness(0.86);
+  box-shadow: 0 0 130px rgba(242, 84, 45, 0.26);
+  opacity: calc(0.95 - var(--open) * 1.75);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Заглушка «фото зала»: реальное фото Марса, растущее кругом из-под букв */
 .hero__photo {
   position: absolute;
   inset: -1px;
   z-index: 0;
   background:
-    /* солнечная дымка сверху слева */
-    radial-gradient(55% 42% at 30% 24%, rgba(255, 178, 130, 0.42) 0%, rgba(255, 128, 78, 0.12) 45%, rgba(255, 128, 78, 0) 72%),
-    /* кратеры */
-    radial-gradient(11% 8% at 68% 60%, rgba(30, 7, 4, 0.58) 0 58%, rgba(255, 150, 105, 0.14) 60% 66%, transparent 68%),
-    radial-gradient(6% 4.5% at 41% 72%, rgba(30, 7, 4, 0.5) 0 62%, rgba(255, 150, 105, 0.11) 64% 70%, transparent 72%),
-    radial-gradient(4% 3% at 76% 34%, rgba(30, 7, 4, 0.46) 0 60%, transparent 66%),
-    radial-gradient(2.6% 2% at 57% 28%, rgba(30, 7, 4, 0.44) 0 60%, transparent 68%),
-    radial-gradient(3% 2.3% at 24% 46%, rgba(30, 7, 4, 0.4) 0 60%, transparent 68%),
-    radial-gradient(5% 3.6% at 86% 72%, rgba(30, 7, 4, 0.42) 0 58%, transparent 66%),
-    /* слои породы и каньоны */
-    repeating-linear-gradient(114deg, rgba(46, 11, 7, 0.28) 0 2px, transparent 2px 38px),
-    repeating-linear-gradient(22deg, rgba(255, 176, 130, 0.05) 0 1px, transparent 1px 64px),
-    /* тело планеты: свет сверху слева, тень снизу справа */
-    radial-gradient(120% 105% at 32% 22%, #b8451f 0%, #8d2d16 32%, #5c1a0e 60%, #320c07 82%, #1c0604 100%);
-  filter: contrast(1.04) brightness(0.92);
+    radial-gradient(85% 75% at 50% 46%, rgba(7, 5, 5, 0) 34%, rgba(7, 5, 5, 0.5) 80%, rgba(7, 5, 5, 0.94) 100%),
+    linear-gradient(180deg, rgba(7, 5, 5, 0.34) 0%, rgba(7, 5, 5, 0.06) 30%, rgba(7, 5, 5, 0.14) 66%, rgba(7, 5, 5, 0.6) 100%),
+    url("img/mars-globe.jpg?v=20261221") 50% 46% / 150vmax 150vmax no-repeat,
+    #0b0706;
+  filter: saturate(1.28) contrast(1.06) sepia(0.12) hue-rotate(-8deg) brightness(0.88);
   transform: scale(calc(1.1 - var(--open) * 0.1));
   clip-path: circle(calc(var(--d) / 2) at 50% 52%);
   will-change: clip-path, transform;
@@ -679,6 +695,20 @@ body.loaded .anim { opacity: 1; transform: none; }
   gap: 10px;
   opacity: calc(1 - var(--open) * 1.7);
 }
+.hero__credit {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad-x);
+  bottom: 30px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 230, 216, 0.42);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: calc(1 - var(--open) * 1.4);
+}
 
 /* Подпись финального кадра */
 .hero__cap {
@@ -800,9 +830,11 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .hero__photo {
     inset: -10%;
     opacity: 0.85;
-    filter: saturate(0.95) contrast(1.02) brightness(0.72);
+    filter: saturate(1.18) contrast(1.04) brightness(0.66);
     transform: none;
     clip-path: none;
+    background-size: cover;
+    background-position: 50% 42%;
   }
   .hero__photo::after {
     bottom: 7%;
@@ -811,6 +843,8 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
     letter-spacing: 0.16em;
   }
   .hero__ring,
+  .hero__mars,
+  .hero__credit,
   .hero__chips,
   .hero__cap,
   .hero__hint { display: none; }
