@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАРС — компьютерный клуб в Прокопьевске</title>
+<meta name="description" content="Компьютерный клуб «МАРС» в Прокопьевске: 19 игровых ПК, две PlayStation 5, буткемп и VIP-зона. Пр. Строителей, 55, ТЦ «Скала», 2 этаж. Работаем круглосуточно. От 100 ₽/час.">
+<meta property="og:title" content="МАРС — компьютерный клуб в Прокопьевске">
+<meta property="og:description" content="19 игровых ПК, 2 × PlayStation 5, буткемп и VIP-зона. Пр. Строителей, 55, ТЦ «Скала», 2 этаж. Круглосуточно. От 100 ₽/час.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krivoy8.github.io/mars-club/">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=20261220">
+<script>document.documentElement.className += " js";</script>
+<noscript><style>.anim{opacity:1!important;transform:none!important}.intro{display:none!important}body.intro-lock{overflow:auto!important}</style></noscript>
+</head>
+<body>
+
+<!-- ИНТРО (первый заход) -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__mask"><span class="intro__word" id="introWord" data-text="МАРС">МАРС</span></div>
+  <div class="intro__bar"><i></i></div>
+  <div class="intro__meta mono"><span>греем железо</span><span class="intro__num">000</span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ХЕДЕР -->
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top">МАРС<small>Прокопьевск</small></a>
+    <nav class="nav">
+      <a href="#about">Клуб</a>
+      <a href="#zones">Залы</a>
+      <a href="#kit">Комплектация</a>
+      <a href="#prices">Цены</a>
+      <a href="#promo">Акции</a>
+      <a href="#booking">Контакты</a>
+    </nav>
+    <div class="head-right">
+      <span class="live" id="live"><i></i><b data-live>Открыто</b></span>
+      <a class="btn btn--accent" href="#booking">Забронировать
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+      </a>
+      <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+        <i aria-hidden="true"><b></b><b></b><b></b></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__head">
+    <span class="label">Меню</span>
+    <button class="menu__close" id="menuClose">закрыть ✕</button>
+  </div>
+
+  <nav class="menu__links">
+    <a href="#about"><span class="label">01</span>О клубе</a>
+    <a href="#zones"><span class="label">02</span>Залы</a>
+    <a href="#kit"><span class="label">03</span>Комплектация</a>
+    <a href="#prices"><span class="label">04</span>Цены</a>
+    <a href="#promo"><span class="label">05</span>Акции</a>
+    <a href="#booking"><span class="label">06</span>Контакты</a>
+  </nav>
+
+  <div class="menu__info">
+    <div class="menu__block">
+      <span class="label">Связь</span>
+      <a href="tel:+79059668903">8-905-966-89-03</a>
+      <a href="https://vk.ru/club229700720" rel="noopener" target="_blank">Сообщество в ВК</a>
+    </div>
+    <div class="menu__block">
+      <span class="label">Клуб</span>
+      <p>Прокопьевск, пр. Строителей, 55</p>
+      <p>ТЦ «Скала», 2 этаж · круглосуточно</p>
+    </div>
+  </div>
+
+  <a class="btn btn--accent menu__cta" href="#booking">Забронировать
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+  </a>
+</div>
+
+<main id="top">
+
+  <!-- HERO: слово, чипы и заглушка «фото зала» на скролле -->
+  <section class="hero hero--anim" id="hero">
+    <div class="hero__stage" id="stage">
+      <div class="hero__pin" id="heroPin">
+        <div class="hero__photo" aria-hidden="true"></div>
+        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <div class="hero__kicker">
+          <span class="label">Прокопьевск · пр. Строителей, 55</span>
+          <span class="label">круглосуточно</span>
+          <span class="label accent">● 19 ПК · 2 × PS5</span>
+        </div>
+
+        <div class="hero__chips" aria-hidden="true">
+          <span class="hchip accent" style="--x:62%;--y:17%;--r:-2deg;--t:.08;--px:.7">от 100 ₽/час</span>
+          <span class="hchip" style="--x:10%;--y:25%;--r:-3deg;--t:.14;--px:1.1">19 игровых ПК</span>
+          <span class="hchip" style="--x:89%;--y:23%;--r:2.5deg;--t:.2;--px:.9">2 × PlayStation 5</span>
+          <span class="hchip" style="--x:12%;--y:72%;--r:3deg;--t:.27;--px:1.3">Буткемп · VIP-зона</span>
+          <span class="hchip" style="--x:92%;--y:70%;--r:-2deg;--t:.33;--px:1">GTA 6</span>
+          <span class="hchip" style="--x:15%;--y:84%;--r:-4deg;--t:.4;--px:.85">FC 25</span>
+          <span class="hchip" style="--x:85%;--y:85%;--r:3deg;--t:.46;--px:1.15">UFC · CS 2</span>
+        </div>
+
+        <div class="hero__center">
+          <h1 class="hero__word" data-text="МАРС" aria-label="МАРС"><span class="hero__word-in"><span class="hw" style="--sx:-30px;--sy:16px;--sr:-2.2deg">М</span><span class="hw" style="--sx:-10px;--sy:-12px;--sr:-0.8deg">А</span><span class="hw" style="--sx:10px;--sy:-10px;--sr:0.8deg">Р</span><span class="hw" style="--sx:30px;--sy:18px;--sr:2.4deg">С</span></span><span class="hero__scan" aria-hidden="true"></span></h1>
+          <span class="hero__sub">твоя игровая территория</span>
+        </div>
+
+        <div class="hero__cap" aria-hidden="true"><span>общий зал · 19 игровых мест</span></div>
+        <div class="hero__hint"><span class="label">скролль</span><i></i></div>
+      </div>
+    </div>
+
+    <div class="wrap hero__lower">
+      <div class="hero__lead anim" style="--d:.1s">
+        <p><strong>19 игровых ПК</strong> в общем зале, буткемп для командных тренировок и VIP-зона с новыми мышами Ajazz AJ159.</p>
+        <p>Две PlayStation 5, стабильный интернет и домашняя атмосфера, в которой хочется играть часами. Работаем круглосуточно — приходите, когда удобно.</p>
+      </div>
+
+      <div class="hero__stats anim" style="--d:.18s">
+        <div class="stat"><span class="n">19</span><span class="t">игровых ПК в общем зале</span></div>
+        <div class="stat"><span class="n">2</span><span class="t">PlayStation 5 в клубе</span></div>
+        <div class="stat"><span class="n">24/7</span><span class="t">работаем круглосуточно</span></div>
+        <div class="stat"><span class="n">100₽</span><span class="t">за час в будни — от</span></div>
+      </div>
+
+      <div class="ticker anim" style="--d:.34s" aria-hidden="true">
+        <div class="ticker__track">
+          <span>19 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> Буткемп <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> CS 2 <b>◆</b> от 100 ₽/час <b>◆</b> Круглосуточно <b>◆</b></span>
+          <span>19 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> Буткемп <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> CS 2 <b>◆</b> от 100 ₽/час <b>◆</b> Круглосуточно <b>◆</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КЛУБ -->
+  <section id="about" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">01</span><span class="label">/ клуб</span></div>
+        <h2>Территория тех,<br>кто выбирает большее</h2>
+      </div>
+      <div>
+        <p class="desc">Компьютерный клуб «Марс» в Прокопьевске — проспект Строителей, 55, ТЦ «Скала», 2 этаж. Девятнадцать игровых ПК, две PlayStation 5, буткемп для команд и VIP-зона. Работаем круглосуточно.</p>
+      </div>
+    </div>
+
+    <div class="manifesto">
+      <div class="manifesto__aside reveal">
+        <div class="fact"><b>19</b><span class="label">игровых ПК · общий зал</span></div>
+        <div class="fact"><b>2</b><span class="label">PlayStation 5 в клубе</span></div>
+        <div class="fact"><b>795</b><span class="label">подписчиков сообщества ВК</span></div>
+        <p>Топовое железо, стабильный пинг и атмосфера, в которой хочется играть часами. В VIP-зоне обновили периферию — новые мыши Ajazz AJ159. Встречаем и компании, и пары, и тех, кто зашёл один.</p>
+      </div>
+      <p class="manifesto__text reveal">
+        «Марс» — не просто компьютерный клуб, а <em>твоя игровая территория</em>. Здесь покоряют планету катка за каткой, собирают пати и задерживаются до утра, потому что играть по-настоящему можно только там, где всё сделано для игроков.
+      </p>
+    </div>
+  </section>
+
+  <!-- ЗАЛЫ -->
+  <section id="zones" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">02</span><span class="label">/ залы</span></div>
+        <h2>Три зоны<br>под любой заход</h2>
+      </div>
+      <div><p class="desc">Общий зал на девятнадцать ПК, отдельный буткемп для командных тренировок и приватная VIP-зона с обновлённой периферией. Выбирайте формат под настроение — или меняйте его по ходу вечера.</p></div>
+    </div>
+
+    <div class="zones">
+      <article class="zone zone--a reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 01 · ПК</span>
+          <div class="zone__ph" role="img" aria-label="Фото зала: общий игровой зал"><span>фото зала</span></div>
+        </div>
+        <div class="zone__body">
+          <h3>Общий зал</h3>
+          <p>Девятнадцать игровых ПК — под соло-катки, пати и большие компании. Топовое железо, стабильный пинг и удобные места, чтобы играть часами.</p>
+          <ul class="spec-list">
+            <li><span>Мест</span><span>19 игровых ПК</span></li>
+            <li><span>Периферия</span><span>игровая, «под руку»</span></li>
+            <li><span>Сеть</span><span>стабильный пинг</span></li>
+            <li><span>Тариф</span><span>от 100 ₽/час в будни</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="zone zone--b reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 02 · буткемп</span>
+          <div class="zone__ph" role="img" aria-label="Фото зала: буткемп"><span>фото зала</span></div>
+        </div>
+        <div class="zone__body">
+          <h3>Буткемп</h3>
+          <p>Отдельная зона для тех, кто настроен серьёзно: командные тренировки, разборы и долгие игровые сессии. Своя атмосфера и отдельные тарифы для будней и выходных.</p>
+          <ul class="spec-list">
+            <li><span>Формат</span><span>отдельная зона</span></li>
+            <li><span>Для кого</span><span>команды и пати</span></li>
+            <li><span>Будни</span><span>от 110 ₽/час</span></li>
+            <li><span>Выходные</span><span>от 120 ₽/час</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="zone zone--a reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 03 · приват</span>
+          <div class="zone__ph" role="img" aria-label="Фото зала: VIP-зона"><span>фото зала</span></div>
+        </div>
+        <div class="zone__body">
+          <h3>VIP-зона</h3>
+          <p>Приватное пространство, где всё внимание — только вашей игре. Зону обновили: теперь здесь новые мыши Ajazz AJ159 — точный каждый клик и максимум комфорта.</p>
+          <ul class="spec-list">
+            <li><span>Формат</span><span>отдельная зона</span></li>
+            <li><span>Мыши</span><span>Ajazz AJ159</span></li>
+            <li><span>Приватность</span><span>повышенная</span></li>
+            <li><span>Для кого</span><span>компании и пары</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- КОМПЛЕКТАЦИЯ -->
+  <section id="kit" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">03</span><span class="label">/ комплектация</span></div>
+        <h2>Что есть<br>в клубе</h2>
+      </div>
+      <div><p class="desc">Всё на месте — приходите налегке. Гарнитуры, мыши и удобные места уже ждут, а в клубе есть санузел, гардероб и кондиционер.</p></div>
+    </div>
+
+    <div class="rig reveal">
+      <div class="rig__head">
+        <span class="label">Зона</span>
+        <span class="label">Что внутри</span>
+        <span class="label rig__cell--sm">Формат</span>
+        <span class="label" style="text-align:right">Кол-во</span>
+      </div>
+
+      <div class="rig__row">
+        <div class="rig__name">Общий зал<small>основной</small></div>
+        <div class="rig__cell"><b>19 игровых ПК</b> · мощная периферия · стабильный пинг</div>
+        <div class="rig__cell rig__cell--sm">сессии по часам</div>
+        <div class="rig__price"><b>19</b><br><span style="color:var(--muted)">мест</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">Буткемп<small>команды</small></div>
+        <div class="rig__cell"><b>отдельная зона</b> · командные тренировки · свои тарифы</div>
+        <div class="rig__cell rig__cell--sm">будни и выходные</div>
+        <div class="rig__price"><b>1</b><br><span style="color:var(--muted)">зона</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">VIP-зона<small>приват</small></div>
+        <div class="rig__cell"><b>отдельное пространство</b> · новые мыши Ajazz AJ159 · приватность</div>
+        <div class="rig__cell rig__cell--sm">для компаний</div>
+        <div class="rig__price"><b>1</b><br><span style="color:var(--muted)">зона</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">PlayStation 5<small>консоли</small></div>
+        <div class="rig__cell"><b>2 × PlayStation 5</b> · DualSense · игры для компании</div>
+        <div class="rig__cell rig__cell--sm">вечеринки и пары</div>
+        <div class="rig__price"><b>2</b><br><span style="color:var(--muted)">консоли</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section id="prices" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">04</span><span class="label">/ цены</span></div>
+        <h2>Честный<br>прайс</h2>
+      </div>
+      <div><p class="desc">Платите за время, а не за воздух. Цены обновлены к Новому году: в будни и выходные по-разному, но всегда доступно. Точную стоимость уточняйте по телефону или в сообществе ВК.</p></div>
+    </div>
+
+    <div class="price-wrap">
+      <div class="price-table reveal">
+        <div class="price-row">
+          <div><div class="name">Общий зал · будни</div><div class="note">пн–пт · ночной тариф с 22:00</div></div>
+          <div class="amount">от 100 ₽ <small>/час</small></div>
+          <div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Общий зал · выходные</div><div class="note">сб–вс · ночной тариф с 22:00</div></div>
+          <div class="amount">от 110 ₽ <small>/час</small></div>
+          <div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Ночь</div><div class="note">22:00–08:00 · будни 550 ₽ / выходные 650 ₽</div></div>
+          <div class="amount">от 550 ₽</div>
+          <div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Пакет 5 часов</div><div class="note">общий зал · 3 часа — от 280 ₽</div></div>
+          <div class="amount">от 400 ₽</div>
+          <div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Буткемп</div><div class="note">будни от 110 ₽ · выходные от 120 ₽ · пакет 5 ч от 480 ₽</div></div>
+          <div class="amount">от 110 ₽ <small>/час</small></div>
+          <div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">PlayStation 5</div><div class="note">консольная зона · DualSense</div></div>
+          <div class="amount">200 ₽ <small>/час</small></div>
+          <div></div>
+        </div>
+      </div>
+
+      <aside class="pass reveal">
+        <div class="k">
+          <span class="label">выгоднее всего</span>
+          <h3>Абонемент «Марс+»</h3>
+          <div class="p">3 900 ₽ <small>/ месяц</small></div>
+          <ul>
+            <li>30 часов в общем зале без ограничения по времени</li>
+            <li>бронь места заранее, а не за час</li>
+            <li>будни и выходные по одной цене</li>
+            <li>скидка 10% на ночные пакеты</li>
+          </ul>
+          <a class="btn btn--accent" href="#booking" style="width:100%;justify-content:center">Оформить в клубе</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- АКЦИИ -->
+  <section id="promo" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">05</span><span class="label">/ акции</span></div>
+        <h2>Что действует<br>прямо сейчас</h2>
+      </div>
+      <div><p class="desc">Цены обновлены к Новому году — играть стало ещё доступнее. Ночные тарифы действуют с 22:00 до 08:00, буткемп считается отдельно. Записаться и уточнить детали можно по телефону или в сообществе ВК.</p></div>
+    </div>
+
+    <div class="events reveal">
+      <a class="event" href="#booking">
+        <div class="event__date"><b>от 100 ₽</b>будни</div>
+        <div>
+          <div class="event__title">Новогодний движ</div>
+          <div class="event__meta"><span class="chip">общий зал</span><span class="chip chip--hot">от 100 ₽/час</span></div>
+        </div>
+        <div class="event__prize">пакет 5 ч<b>от 400 ₽</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="#booking">
+        <div class="event__date"><b>с 22:00</b>до 08:00</div>
+        <div>
+          <div class="event__title">Ночные тарифы</div>
+          <div class="event__meta"><span class="chip">550 ₽ будни</span><span class="chip">650 ₽ выходные</span></div>
+        </div>
+        <div class="event__prize">буткемп<b>700 / 800 ₽</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="#booking">
+        <div class="event__date"><b>от 110 ₽</b>час</div>
+        <div>
+          <div class="event__title">Буткемп для команд</div>
+          <div class="event__meta"><span class="chip">отдельная зона</span><span class="chip">свои тарифы</span></div>
+        </div>
+        <div class="event__prize">пакет 5 ч<b>от 480 ₽</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="#booking">
+        <div class="event__date"><b>GTA 6</b>в клубе</div>
+        <div>
+          <div class="event__title">GTA 6 уже в «Марсе»</div>
+          <div class="event__meta"><span class="chip">новинка</span><span class="chip">19 ПК</span><span class="chip">2 × PS5</span></div>
+        </div>
+        <div class="event__prize">ждём<b>в гости</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="booking" class="wrap section-pad booking">
+    <div class="reveal">
+      <span class="label"><span class="idx-num">06 / </span>контакты</span>
+      <div class="booking__big" style="margin-top:22px">Залетай <span class="out">на Марс</span></div>
+    </div>
+    <div class="booking__row">
+      <div class="booking__contacts reveal">
+        <div class="line"><span>Адрес</span><span>Прокопьевск, пр. Строителей, 55 · ТЦ «Скала», 2 этаж</span></div>
+        <div class="line"><span>Часы</span><span>круглосуточно, 24/7</span></div>
+        <div class="line"><span>Телефон</span><span>8-905-966-89-03</span></div>
+        <div class="line"><span>Сообщество</span><span>vk.ru/club229700720</span></div>
+        <div class="booking__cta">
+          <a class="btn btn--accent" href="tel:+79059668903">Позвонить
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+          </a>
+          <a class="btn" href="https://vk.ru/club229700720" rel="noopener" target="_blank">Написать в ВК</a>
+        </div>
+      </div>
+      <p class="reveal" style="color:var(--muted);margin:0">Бронь держим 20 минут. Ночные тарифы действуют с 22:00 до 08:00. Компанию от шести человек просим предупредить заранее — подготовим места и подскажем, как добраться.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div class="footer__grid">
+    <div><div class="footer__brand">Марс</div></div>
+    <div>
+      <h4>Клуб</h4>
+      <ul><li><a href="#zones">Залы</a></li><li><a href="#kit">Комплектация</a></li><li><a href="#prices">Цены</a></li><li><a href="#promo">Акции</a></li></ul>
+    </div>
+    <div>
+      <h4>Гостям</h4>
+      <ul><li><a href="#prices">Абонемент</a></li><li><a href="#promo">Ночные тарифы</a></li><li><a href="#booking">Как добраться</a></li><li><a href="#booking">Бронирование</a></li></ul>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="tel:+79059668903">8-905-966-89-03</a></li>
+        <li><a href="https://vk.ru/club229700720" rel="noopener" target="_blank">Сообщество в ВК</a></li>
+        <li><a href="https://yandex.ru/maps/?text=Прокопьевск, проспект Строителей, 55" rel="noopener" target="_blank">Прокопьевск, пр. Строителей, 55</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__mapwrap reveal">
+    <div class="footer__maphead">
+      <span class="label">мы на карте · Прокопьевск, пр. Строителей, 55 · ТЦ «Скала», 2 этаж</span>
+      <a class="footer__maplink mono" href="https://yandex.ru/maps/?text=Прокопьевск, проспект Строителей, 55" rel="noopener" target="_blank">открыть в Яндекс.Картах →</a>
+    </div>
+    <div class="footer__map">
+      <div id="clubMap" class="footer__map-canvas" role="application"
+           aria-label="Карта: компьютерный клуб МАРС, Прокопьевск, пр. Строителей, 55"></div>
+      <noscript><a class="footer__mapfallback" href="https://www.openstreetmap.org/?mlat=53.87135&amp;mlon=86.620707#map=17/53.87135/86.620707" rel="noopener" target="_blank">Открыть карту в OpenStreetMap →</a></noscript>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span data-year>2026</span> Компьютерный клуб «МАРС» · Прокопьевск</span>
+    <span>Твоя игровая территория.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js?v=20261220"></script>
+<script src="hero.js?v=20261220"></script>
+</body>
+</html>
