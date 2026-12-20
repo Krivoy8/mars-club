@@ -162,8 +162,9 @@
       className: "club-pin-wrap",
       html: '<span class="club-pin">' +
               '<svg class="club-pin__ico" width="26" height="34" viewBox="0 0 26 34" fill="none" aria-hidden="true">' +
-                '<path d="M13 0C5.82 0 0 5.82 0 13c0 8.6 13 21 13 21s13-12.4 13-21C26 5.82 20.18 0 13 0Z" fill="#e4653a"/>' +
-                '<circle cx="13" cy="13" r="4.4" fill="#160806"/>' +
+                '<path d="M13 0C5.82 0 0 5.82 0 13c0 8.6 13 21 13 21s13-12.4 13-21C26 5.82 20.18 0 13 0Z" fill="#f2542d"/>' +
+                '<circle cx="13" cy="13" r="5.4" fill="#2a0b06"/>' +
+                '<circle cx="11.2" cy="11.2" r="1.7" fill="#ffb38f"/>' +
               '</svg>' +
               '<span class="club-pin__tag">МАРС</span>' +
             '</span>',

@@ -1,25 +1,25 @@
 /* =========================================================
-   МАРС — игровой клуб
-   Арт-дирекшн: тёплый графит + один акцент «уголь-медь».
+   МАРС — игровой клуб · космическая тема
+   Арт-дирекшн: глубокая пыль Марса на чёрном космосе + один акцент «сигнальный марсианский».
    Шрифты: Unbounded (display) / Onest (текст) / JetBrains Mono (детали).
    ========================================================= */
 
 :root {
   /* База */
-  --ink: #0c0c0d;
-  --surface: #141416;
-  --surface-2: #1a1a1d;
-  --paper: #ede9e1;
-  --muted: #8b8780;
-  --faint: #57544f;
+  --ink: #070505;
+  --surface: #100c0b;
+  --surface-2: #17110f;
+  --paper: #f2e6d8;
+  --muted: #a3928a;
+  --faint: #6b5b54;
 
   /* Единственный акцент */
-  --accent: #e4653a;
-  --accent-soft: rgba(228, 101, 58, 0.14);
+  --accent: #f2542d;
+  --accent-soft: rgba(242, 84, 45, 0.15);
 
   /* Тонкие границы вместо теней */
-  --line: rgba(237, 233, 225, 0.11);
-  --line-strong: rgba(237, 233, 225, 0.2);
+  --line: rgba(242, 230, 216, 0.12);
+  --line-strong: rgba(242, 230, 216, 0.22);
 
   /* Радиусы: только 3px или 26px */
   --r-s: 3px;
@@ -29,6 +29,31 @@
   --gap-section: clamp(104px, 13vw, 210px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Звёздное поле: тонкие точки на глубоком космосе */
+  --stars:
+    radial-gradient(1.5px 1.5px at 6% 12%, rgba(242, 230, 216, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 14% 28%, rgba(242, 230, 216, 0.55) 50%, transparent 51%),
+    radial-gradient(2px 2px at 21% 7%, rgba(255, 190, 160, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 19%, rgba(242, 230, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 5%, rgba(242, 230, 216, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 41% 24%, rgba(242, 230, 216, 0.45) 50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 47% 11%, rgba(255, 160, 120, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 3%, rgba(242, 230, 216, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 17%, rgba(242, 230, 216, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 8%, rgba(242, 230, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(2px 2px at 74% 21%, rgba(242, 230, 216, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 5%, rgba(242, 230, 216, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 15%, rgba(255, 190, 160, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 27%, rgba(242, 230, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 9% 52%, rgba(242, 230, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 31% 43%, rgba(242, 230, 216, 0.35) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 47%, rgba(242, 230, 216, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 56%, rgba(242, 230, 216, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 18% 78%, rgba(242, 230, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 68%, rgba(242, 230, 216, 0.35) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 74%, rgba(242, 230, 216, 0.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 83%, rgba(255, 170, 130, 0.65) 50%, transparent 51%);
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +65,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
+  background-color: var(--ink);
+  background-image:
+    var(--stars),
+    radial-gradient(80% 55% at 84% -6%, rgba(242, 84, 45, 0.17) 0%, rgba(242, 84, 45, 0) 62%),
+    radial-gradient(55% 45% at 4% 36%, rgba(242, 84, 45, 0.07) 0%, rgba(242, 84, 45, 0) 65%),
+    radial-gradient(70% 60% at 50% 108%, rgba(150, 48, 24, 0.14) 0%, rgba(150, 48, 24, 0) 60%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--paper);
   font-family: "Onest", system-ui, sans-serif;
   font-size: 17px;
@@ -53,7 +85,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--accent); color: #120706; }
+::selection { background: var(--accent); color: #1b0703; }
 
 /* ---------- Типографика ---------- */
 h1, h2, h3, .display {
@@ -99,10 +131,10 @@ main > .section-pad + .section-pad::before {
   position: absolute;
   top: 0;
   left: var(--pad-x);
-  width: 42px;
+  width: 72px;
   height: 1px;
-  background: var(--accent);
-  opacity: 0.7;
+  background: linear-gradient(90deg, var(--accent), rgba(242, 84, 45, 0));
+  opacity: 0.85;
 }
 
 .rule { height: 1px; background: var(--line); border: 0; }
@@ -133,7 +165,11 @@ main > .section-pad + .section-pad::before {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: var(--ink);
+  background-color: var(--ink);
+  background-image:
+    var(--stars),
+    radial-gradient(95% 62% at 50% 114%, rgba(242, 84, 45, 0.4) 0%, rgba(242, 84, 45, 0.1) 42%, rgba(242, 84, 45, 0) 70%),
+    radial-gradient(120% 100% at 50% 30%, #1c0f0c 0%, #0b0706 58%, #050303 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -163,9 +199,9 @@ main > .section-pad + .section-pad::before {
 }
 @keyframes introHit {
   0%,100% { transform: translateY(0); text-shadow: none; }
-  20% { transform: translate(-3px, 0); text-shadow: 4px 0 rgba(228,101,58,.65), -2px 0 rgba(160,210,210,.25); }
-  40% { transform: translate(3px, 0); text-shadow: -4px 0 rgba(228,101,58,.55), 2px 0 rgba(160,210,210,.2); }
-  60% { transform: translate(-1px, 0); text-shadow: 2px 0 rgba(228,101,58,.35); }
+  20% { transform: translate(-3px, 0); text-shadow: 4px 0 rgba(242,84,45,.65), -2px 0 rgba(160,210,210,.25); }
+  40% { transform: translate(3px, 0); text-shadow: -4px 0 rgba(242,84,45,.55), 2px 0 rgba(160,210,210,.2); }
+  60% { transform: translate(-1px, 0); text-shadow: 2px 0 rgba(242,84,45,.35); }
   80% { transform: translate(0, 0); text-shadow: none; }
 }
 @keyframes introWord { to { transform: translateY(0); } }
@@ -208,7 +244,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   border-bottom: 1px solid transparent;
 }
 .topbar.is-stuck {
-  background: rgba(12, 12, 13, 0.78);
+  background: rgba(7, 5, 5, 0.78);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
 }
@@ -221,12 +257,24 @@ body.loaded .anim { opacity: 1; transform: none; }
 }
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   font-family: "Unbounded", sans-serif;
   font-weight: 700;
   font-size: 21px;
   letter-spacing: -0.02em;
+}
+/* Марсианская планета-марка перед названием */
+.brand::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 62%, rgba(42, 10, 6, 0.75) 0 18%, transparent 20%),
+    radial-gradient(circle at 34% 30%, #ffb38f 0%, #f2542d 38%, #8d2a15 72%, #3a0d07 100%);
+  box-shadow: 0 0 0 1px rgba(242, 230, 216, 0.14), 0 0 16px rgba(242, 84, 45, 0.5);
 }
 .brand small {
   font-family: "JetBrains Mono", monospace;
@@ -279,9 +327,9 @@ body.loaded .anim { opacity: 1; transform: none; }
 .live b { font-weight: 500; }
 .live.is-closed i { background: var(--muted); animation: none; box-shadow: none; }
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(228,101,58,0.5); }
-  70% { box-shadow: 0 0 0 10px rgba(228,101,58,0); }
-  100% { box-shadow: 0 0 0 0 rgba(228,101,58,0); }
+  0% { box-shadow: 0 0 0 0 rgba(242,84,45,0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(242,84,45,0); }
+  100% { box-shadow: 0 0 0 0 rgba(242,84,45,0); }
 }
 
 .btn {
@@ -303,9 +351,9 @@ body.loaded .anim { opacity: 1; transform: none; }
 .btn--accent {
   background: var(--accent);
   border-color: var(--accent);
-  color: #160806;
+  color: #1b0703;
 }
-.btn--accent:hover { background: #f0744a; border-color: #f0744a; color: #160806; }
+.btn--accent:hover { background: #ff6b45; border-color: #ff6b45; color: #1b0703; }
 .btn svg { width: 14px; height: 14px; }
 
 /* Кнопка-бургер — только на мобильных */
@@ -323,7 +371,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   cursor: pointer;
   transition: color 0.3s, border-color 0.3s;
 }
-.menu-btn:hover { color: var(--accent); border-color: rgba(228, 101, 58, 0.55); }
+.menu-btn:hover { color: var(--accent); border-color: rgba(242, 84, 45, 0.55); }
 .menu-btn i {
   position: relative;
   display: block;
@@ -362,21 +410,61 @@ body.loaded .anim { opacity: 1; transform: none; }
   padding: 86px var(--pad-x) 26px;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(120% 100% at 50% 38%, #26272c 0%, #1b1c21 44%, #131417 100%);
+  background-color: var(--ink);
+  background-image:
+    var(--stars),
+    radial-gradient(90% 70% at 50% 42%, #22120e 0%, #100908 46%, #060404 100%);
 }
 
-/* Заглушка «фото зала», растущая кругом из-под букв */
+/* Орбитальная линия позади слова */
+.hero__pin::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 52%;
+  width: 134vmax;
+  height: 58vmax;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border: 1px solid rgba(242, 230, 216, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero__pin::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 52%;
+  width: 160vmax;
+  height: 84vmax;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border: 1px dashed rgba(242, 84, 45, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Заглушка «фото зала»: марсианская поверхность, растущая кругом из-под букв */
 .hero__photo {
   position: absolute;
   inset: -1px;
   z-index: 0;
   background:
-    radial-gradient(42% 36% at 50% 46%, rgba(228, 101, 58, 0.3) 0%, rgba(228, 101, 58, 0.08) 46%, rgba(228, 101, 58, 0) 74%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 72px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 72px),
-    radial-gradient(120% 90% at 50% 42%, #2a2b30 0%, #16171a 52%, #0b0b0c 100%);
-  filter: contrast(1.03) brightness(0.9);
+    /* солнечная дымка сверху слева */
+    radial-gradient(55% 42% at 30% 24%, rgba(255, 178, 130, 0.42) 0%, rgba(255, 128, 78, 0.12) 45%, rgba(255, 128, 78, 0) 72%),
+    /* кратеры */
+    radial-gradient(11% 8% at 68% 60%, rgba(30, 7, 4, 0.58) 0 58%, rgba(255, 150, 105, 0.14) 60% 66%, transparent 68%),
+    radial-gradient(6% 4.5% at 41% 72%, rgba(30, 7, 4, 0.5) 0 62%, rgba(255, 150, 105, 0.11) 64% 70%, transparent 72%),
+    radial-gradient(4% 3% at 76% 34%, rgba(30, 7, 4, 0.46) 0 60%, transparent 66%),
+    radial-gradient(2.6% 2% at 57% 28%, rgba(30, 7, 4, 0.44) 0 60%, transparent 68%),
+    radial-gradient(3% 2.3% at 24% 46%, rgba(30, 7, 4, 0.4) 0 60%, transparent 68%),
+    radial-gradient(5% 3.6% at 86% 72%, rgba(30, 7, 4, 0.42) 0 58%, transparent 66%),
+    /* слои породы и каньоны */
+    repeating-linear-gradient(114deg, rgba(46, 11, 7, 0.28) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(22deg, rgba(255, 176, 130, 0.05) 0 1px, transparent 1px 64px),
+    /* тело планеты: свет сверху слева, тень снизу справа */
+    radial-gradient(120% 105% at 32% 22%, #b8451f 0%, #8d2d16 32%, #5c1a0e 60%, #320c07 82%, #1c0604 100%);
+  filter: contrast(1.04) brightness(0.92);
   transform: scale(calc(1.1 - var(--open) * 0.1));
   clip-path: circle(calc(var(--d) / 2) at 50% 52%);
   will-change: clip-path, transform;
@@ -387,18 +475,21 @@ body.loaded .anim { opacity: 1; transform: none; }
   left: 50%;
   bottom: 12%;
   transform: translateX(-50%);
-  padding: 7px 14px;
-  border: 1px solid rgba(237, 233, 225, 0.18);
+  padding: 8px 16px 8px 14px;
+  border: 1px solid rgba(242, 230, 216, 0.24);
+  border-left: 2px solid var(--accent);
   border-radius: var(--r-s);
-  background: rgba(12, 12, 13, 0.55);
-  color: var(--muted);
+  background: rgba(7, 5, 5, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--paper);
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* Медное кольцо по краю портала */
+/* Орбитальное кольцо по краю портала */
 .hero__ring {
   position: absolute;
   z-index: 1;
@@ -407,20 +498,30 @@ body.loaded .anim { opacity: 1; transform: none; }
   width: var(--d);
   height: var(--d);
   margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
-  border: 1px solid rgba(228, 101, 58, 0.55);
+  border: 1px solid rgba(255, 130, 84, 0.55);
   border-radius: 50%;
-  box-shadow: 0 0 70px rgba(228, 101, 58, 0.18), inset 0 0 70px rgba(228, 101, 58, 0.09);
+  box-shadow: 0 0 90px rgba(242, 84, 45, 0.25), inset 0 0 90px rgba(242, 84, 45, 0.12);
   opacity: calc(0.12 + var(--open) * 0.78);
   pointer-events: none;
 }
+.hero__ring::before,
+.hero__ring::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd9c2;
+  box-shadow: 0 0 14px rgba(255, 138, 88, 0.95);
+}
+.hero__ring::before { width: 8px; height: 8px; left: 14.6%; top: 14.6%; transform: translate(-50%, -50%); }
+.hero__ring::after { width: 5px; height: 5px; right: 14.6%; bottom: 14.6%; transform: translate(50%, 50%); opacity: 0.8; }
 .hero__veil {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(140% 100% at 50% 50%, rgba(12,12,13,0) 26%, rgba(12,12,13,0.5) 70%, rgba(12,12,13,0.94) 100%),
-    linear-gradient(180deg, rgba(12,12,13,0.88) 0%, rgba(12,12,13,0.42) 18%, rgba(12,12,13,0.12) 40%, rgba(12,12,13,0.22) 68%, var(--ink) 100%);
+    radial-gradient(140% 100% at 50% 50%, rgba(7,5,5,0) 26%, rgba(7,5,5,0.5) 70%, rgba(7,5,5,0.94) 100%),
+    linear-gradient(180deg, rgba(7,5,5,0.88) 0%, rgba(7,5,5,0.42) 18%, rgba(7,5,5,0.12) 40%, rgba(7,5,5,0.22) 68%, var(--ink) 100%);
   opacity: calc(0.14 + var(--open) * 0.5);
 }
 
@@ -469,7 +570,7 @@ body.loaded .anim { opacity: 1; transform: none; }
 }
 .glitch-play .hero__word::before {
   color: var(--accent);
-  text-shadow: 2px 0 0 rgba(228, 101, 58, 0.55);
+  text-shadow: 2px 0 0 rgba(242, 84, 45, 0.55);
   mix-blend-mode: screen;
   animation: gSlice1 1s steps(2, end) 0.05s both;
 }
@@ -486,7 +587,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   position: absolute;
   left: -4%; right: -4%;
   height: 12px; top: -20%;
-  background: linear-gradient(180deg, transparent, rgba(228,101,58,.22), rgba(244,241,234,.1), transparent);
+  background: linear-gradient(180deg, transparent, rgba(242,84,45,.22), rgba(244,241,234,.1), transparent);
   opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: 2;
 }
 .glitch-play .hero__scan { animation: gScan 1s linear 0.05s both; }
@@ -542,10 +643,10 @@ body.loaded .anim { opacity: 1; transform: none; }
 }
 @keyframes gSub {
   0%,100% { transform:none; text-shadow:none; filter:none; }
-  26% { transform:translate(2px,0); text-shadow:-2px 0 rgba(228,101,58,.55); }
-  28% { transform:translate(-1px,0); text-shadow:2px 0 rgba(228,101,58,.35); }
+  26% { transform:translate(2px,0); text-shadow:-2px 0 rgba(242,84,45,.55); }
+  28% { transform:translate(-1px,0); text-shadow:2px 0 rgba(242,84,45,.35); }
   30% { transform:none; text-shadow:none; }
-  58% { transform:translate(-1px,0); text-shadow:2px 0 rgba(228,101,58,.3); }
+  58% { transform:translate(-1px,0); text-shadow:2px 0 rgba(242,84,45,.3); }
   60% { transform:none; text-shadow:none; }
 }
 .hero__word-in {
@@ -623,12 +724,12 @@ body.loaded .anim { opacity: 1; transform: none; }
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--paper);
-  border: 1px solid rgba(228, 101, 58, 0.5);
+  border: 1px solid rgba(255, 130, 84, 0.42);
   border-radius: var(--r-s);
-  background: rgba(18, 18, 21, 0.72);
+  background: rgba(12, 8, 7, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(7, 5, 5, 0.35);
   opacity: calc(var(--a) * var(--b));
   transform:
     translate(-50%, -50%)
@@ -643,10 +744,10 @@ body.loaded .anim { opacity: 1; transform: none; }
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(228, 101, 58, 0.9);
+  box-shadow: 0 0 10px rgba(242, 84, 45, 0.9);
 }
 .hchip.accent {
-  color: #150f0c;
+  color: #1b0703;
   font-weight: 500;
   border-color: transparent;
   background: var(--accent);
@@ -698,20 +799,27 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .hero__center { align-self: center; gap: 10px; padding-bottom: 10px; }
   .hero__photo {
     inset: -10%;
-    opacity: 0.78;
-    filter: grayscale(0.5) contrast(1.02) brightness(0.82);
+    opacity: 0.85;
+    filter: saturate(0.95) contrast(1.02) brightness(0.72);
     transform: none;
     clip-path: none;
+  }
+  .hero__photo::after {
+    bottom: 7%;
+    padding: 5px 11px 5px 9px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
   }
   .hero__ring,
   .hero__chips,
   .hero__cap,
   .hero__hint { display: none; }
-  .hero__pin::before { display: none; }
+  .hero__pin::before,
+  .hero__pin::after { display: none; }
   .hero__veil {
     opacity: 1;
     background:
-      linear-gradient(180deg, rgba(12,12,13,0.9) 0%, rgba(12,12,13,0.46) 16%, rgba(12,12,13,0.16) 34%, rgba(12,12,13,0.34) 62%, rgba(12,12,13,0.86) 88%, var(--ink) 100%);
+      linear-gradient(180deg, rgba(7,5,5,0.9) 0%, rgba(7,5,5,0.46) 16%, rgba(7,5,5,0.16) 34%, rgba(7,5,5,0.34) 62%, rgba(7,5,5,0.86) 88%, var(--ink) 100%);
   }
   .hero__word { font-size: clamp(46px, 18vw, 158px); }
   .hero__word-in { transform: none; }
@@ -787,11 +895,44 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   margin-bottom: clamp(28px, 4vw, 52px);
 }
 .shead .idx { display: flex; align-items: baseline; gap: 14px; }
+.shead .idx .label:first-child { color: var(--accent); }
 .shead h2 {
   font-size: clamp(34px, 5.4vw, 76px);
   text-transform: none;
 }
 .shead .desc { color: var(--muted); margin-top: 22px; max-width: 46ch; }
+
+/* ---------- Космические декорации секций ---------- */
+/* Орбита и маленький Марс в секции «О клубе» */
+#about { overflow: hidden; }
+#about::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: -17vw;
+  top: -7vw;
+  width: 46vw;
+  min-width: 320px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(242, 230, 216, 0.08);
+  border-radius: 50%;
+}
+#about::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: 5vw;
+  top: 13vw;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffb38f 0%, #f2542d 34%, #8d2a15 64%, #3a0d07 100%);
+  box-shadow: 0 0 36px rgba(242, 84, 45, 0.38);
+  opacity: 0.9;
+}
+#about > * { position: relative; z-index: 1; }
 
 /* ---------- Манифест ---------- */
 .manifesto {
@@ -823,7 +964,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   color: var(--paper);
 }
 
-/* ---------- Залы (асимметрия) ---------- */
+/* ---------- Отсеки (асимметрия) ---------- */
 .zones { display: flex; flex-direction: column; gap: clamp(70px, 9vw, 130px); }
 .zone {
   display: grid;
@@ -847,42 +988,92 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 }
 .zone__media:hover img { transform: scale(1.035); filter: grayscale(0.1) contrast(1.02) brightness(1.06); }
 
-/* Заглушка вместо фото зала */
+/* Заглушка вместо фото зала: звёздное небо и лимб Марса */
 .zone__ph {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(70% 60% at 50% 45%, rgba(228, 101, 58, 0.12) 0%, rgba(228, 101, 58, 0) 70%),
-    repeating-linear-gradient(135deg, rgba(237, 233, 225, 0.045) 0 1px, transparent 1px 18px),
-    linear-gradient(160deg, #1e1f24 0%, #141518 58%, #0f1012 100%);
+  background-color: #070404;
+  background-image:
+    var(--stars),
+    radial-gradient(70% 55% at 50% 18%, rgba(242, 84, 45, 0.16) 0%, rgba(242, 84, 45, 0) 65%),
+    radial-gradient(100% 80% at 50% 20%, #1a0f0c 0%, #0b0706 58%, #060404 100%);
   transition: transform 1.1s var(--ease);
 }
-.zone__ph span {
-  display: inline-block;
-  padding: 8px 16px;
-  border: 1px solid var(--line-strong);
+.zone__ph::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 150%;
+  aspect-ratio: 2.8 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(120% 160% at 38% 6%, #ffb38f 0%, #f2542d 14%, #c23f1f 30%, #8c2b16 48%, #4a120a 72%, #220806 100%);
+  box-shadow: 0 -10px 70px rgba(242, 84, 45, 0.28);
+  pointer-events: none;
+}
+.zone__ph::before {
+  content: attr(data-frame);
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 4px 8px;
+  border: 1px solid rgba(242, 230, 216, 0.18);
   border-radius: var(--r-s);
-  background: rgba(12, 12, 13, 0.55);
-  color: var(--muted);
+  background: rgba(7, 5, 5, 0.5);
+  color: rgba(242, 230, 216, 0.75);
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+.zone__ph span {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid rgba(242, 230, 216, 0.26);
+  border-radius: var(--r-s);
+  background: rgba(7, 5, 5, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--paper);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.zone__ph span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(242, 84, 45, 0.9);
 }
 .zone__media:hover .zone__ph { transform: scale(1.035); }
 .zone--a .zone__media { aspect-ratio: 4 / 3; }
 .zone--b .zone__media { aspect-ratio: 3 / 2; }
 .zone__media .tag {
   position: absolute;
+  z-index: 2;
   top: 18px; left: 18px;
   padding: 7px 12px;
   border-radius: var(--r-s);
-  background: rgba(12,12,13,0.6);
+  background: rgba(7, 5, 5, 0.62);
   backdrop-filter: blur(6px);
-  border: 1px solid var(--line-strong);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 130, 84, 0.4);
+  color: var(--paper);
+  font-size: 10px;
+  letter-spacing: 0.16em;
 }
 .zone__body h3 {
   font-size: clamp(26px, 3.2vw, 44px);
@@ -906,6 +1097,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   border: 1px solid var(--line);
   border-radius: var(--r-l);
   overflow: hidden;
+  background: linear-gradient(180deg, rgba(242, 230, 216, 0.018), rgba(242, 230, 216, 0));
 }
 .rig__head {
   display: grid;
@@ -925,7 +1117,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   transition: background 0.35s var(--ease);
 }
 .rig__row:last-child { border-bottom: 0; }
-.rig__row:hover { background: var(--surface); }
+.rig__row:hover { background: linear-gradient(90deg, rgba(242, 84, 45, 0.08), rgba(242, 84, 45, 0) 60%); }
 .rig__name {
   font-family: "Unbounded", sans-serif;
   font-weight: 600;
@@ -956,6 +1148,8 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   transition: padding-left 0.4s var(--ease);
 }
 .price-row:hover { padding-left: 14px; }
+.price-row .name { transition: color 0.3s; }
+.price-row:hover .name { color: var(--accent); }
 .price-row .name { font-size: 19px; font-weight: 500; }
 .price-row .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .price-row .amount {
@@ -982,7 +1176,20 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   background: radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 60%);
   pointer-events: none;
 }
-.pass .k { position: relative; }
+/* Орбитальные кольца в углу «пропуска на орбиту» */
+.pass::after {
+  content: "";
+  position: absolute;
+  right: -78px;
+  top: -78px;
+  width: 228px;
+  height: 228px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 84, 45, 0.26);
+  box-shadow: 0 0 0 26px rgba(242, 84, 45, 0.055), 0 0 0 54px rgba(242, 84, 45, 0.032);
+  pointer-events: none;
+}
+.pass .k { position: relative; z-index: 1; }
 .pass h3 { font-size: 26px; margin: 14px 0 6px; }
 .pass .p {
   font-family: "Unbounded", sans-serif;
@@ -1015,7 +1222,17 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   position: relative;
   transition: background 0.4s var(--ease);
 }
-.event:hover { background: rgba(237,233,225,0.015); }
+.event:hover { background: rgba(242, 230, 216, 0.02); }
+.event::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ease);
+}
+.event:hover::before { transform: scaleY(1); }
 .event__date { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); line-height: 1.5; }
 .event__date b { display: block; font-family: "Unbounded", sans-serif; font-size: 24px; color: var(--paper); letter-spacing: -0.02em; font-weight: 600; }
 .event__title { font-family: "Unbounded", sans-serif; font-size: clamp(19px, 2.2vw, 27px); font-weight: 600; letter-spacing: -0.03em; }
@@ -1030,7 +1247,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   border-radius: var(--r-s);
   color: var(--muted);
 }
-.chip--hot { color: var(--accent); border-color: rgba(228,101,58,0.4); }
+.chip--hot { color: var(--accent); border-color: rgba(242,84,45,0.4); }
 .event__prize { font-family: "JetBrains Mono", monospace; font-size: 13px; text-align: right; }
 .event__prize b { display: block; font-family: "Unbounded", sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .event__go {
@@ -1042,12 +1259,32 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   place-items: center;
   transition: background 0.35s, border-color 0.35s, transform 0.35s;
 }
-.event:hover .event__go { background: var(--accent); border-color: var(--accent); color: #160806; transform: rotate(-45deg); }
+.event:hover .event__go { background: var(--accent); border-color: var(--accent); color: #1b0703; transform: rotate(-45deg); }
 
 
 
 /* ---------- Букинг ---------- */
 .booking { overflow: hidden; }
+/* Марсианский лимб в правом нижнем углу секции связи */
+#booking::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: auto;
+  top: auto;
+  right: -140px;
+  bottom: -220px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ff9a6b 0%, #d24a25 24%, #8c2b16 52%, #4a120a 76%, #200705 100%);
+  box-shadow: 0 0 120px rgba(242, 84, 45, 0.22);
+  outline: 1px solid rgba(242, 230, 216, 0.12);
+  outline-offset: 28px;
+  opacity: 0.72;
+}
+#booking > * { position: relative; z-index: 1; }
 .booking__big {
   font-family: "Unbounded", sans-serif;
   font-weight: 700;
@@ -1084,6 +1321,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   gap: 40px;
 }
 .footer__brand { font-family: "Unbounded", sans-serif; font-size: clamp(40px, 8vw, 120px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; text-transform: uppercase; }
+.footer__tagline { display: block; margin: 16px 0 0; color: var(--muted); }
 .footer h4 { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 500; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
 .footer a { font-size: 14px; color: var(--paper); opacity: 0.75; transition: opacity 0.3s, color 0.3s; }
@@ -1098,7 +1336,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 .footer__map {
   position: relative;
   height: clamp(300px, 44vw, 460px);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-l);
   overflow: hidden;
   background: var(--surface);
@@ -1106,7 +1344,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 .footer__map-canvas { width: 100%; height: 100%; background: var(--surface); }
 
 /* Тёмная стилизация тайлов OpenStreetMap — только слой карты, метка остаётся яркой */
-.footer__map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(1.1) brightness(1.22); }
+.footer__map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.55) contrast(1.08) brightness(1.12) sepia(0.22); }
 .footer__map .leaflet-container {
   background: var(--surface);
   font-family: "Onest", sans-serif;
@@ -1114,18 +1352,18 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 }
 
 /* Контролы и подписи Leaflet в стиле сайта */
-.footer__map .leaflet-bar { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; box-shadow: none; }
+.footer__map .leaflet-bar { border: 1px solid var(--line-strong); border-radius: var(--r-s); overflow: hidden; box-shadow: none; }
 .footer__map .leaflet-bar a {
   width: 30px; height: 30px; line-height: 30px;
   background: rgba(20, 20, 22, 0.82); color: var(--paper);
   border-bottom-color: var(--line); font-size: 17px;
 }
 .footer__map .leaflet-bar a:hover,
-.footer__map .leaflet-bar a:focus { background: var(--accent); color: #160806; }
+.footer__map .leaflet-bar a:focus { background: var(--accent); color: #1b0703; }
 .footer__map .leaflet-bar a.leaflet-disabled { background: rgba(20, 20, 22, 0.82); color: var(--faint); }
 .footer__map .leaflet-control-attribution {
-  background: rgba(12, 12, 13, 0.66); color: var(--muted);
-  font-size: 10px; line-height: 1.4; padding: 2px 7px; border-radius: 7px 0 0 0;
+  background: rgba(7, 5, 5, 0.7); color: var(--muted);
+  font-size: 10px; line-height: 1.4; padding: 2px 7px; border-radius: var(--r-s) 0 0 0;
 }
 .footer__map .leaflet-control-attribution a { color: var(--paper); }
 .footer__map .leaflet-control-zoom { margin: 12px; }
@@ -1141,13 +1379,13 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   content: ""; position: absolute; left: 13px; top: 34px;
   width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
   border-radius: 50%; border: 1px solid var(--accent);
-  background: rgba(228, 101, 58, 0.22);
+  background: rgba(242, 84, 45, 0.22);
   animation: pin-pulse 2.8s var(--ease) infinite;
 }
 .club-pin__ico { display: block; position: relative; z-index: 2; filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55)); }
 .club-pin__tag {
   margin-bottom: 2px; padding: 4px 9px; border-radius: 999px;
-  background: var(--accent); color: #160806;
+  background: var(--accent); color: #1b0703;
   font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); white-space: nowrap;
 }
@@ -1222,7 +1460,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .stat .n { font-size: 24px; margin-bottom: 4px; }
   .stat .t { font-size: 10px; line-height: 1.35; }
 
-  /* Залы: 2 колонки для 2-й и 3-й карточки, компактнее */
+  /* Отсеки: 2 колонки для 2-й и 3-й карточки, компактнее */
   .zones { gap: 0; }
   .zone { padding: 18px 0; }
   .zone--a, .zone--b { grid-template-columns: 1fr; min-height: 0; gap: 0; }
@@ -1239,6 +1477,18 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .zones > .zone:not(:first-child) { grid-template-columns: 1fr; }
   .zones > .zone:not(:first-child) .zone__media { aspect-ratio: 1 / 1; max-height: none; }
   .zones > .zone:not(:first-child) .zone__body p { -webkit-line-clamp: 3; }
+  .zone__ph span { gap: 6px; padding: 6px 9px; font-size: 9px; letter-spacing: 0.12em; }
+  .zone__ph::before { left: 8px; bottom: 8px; padding: 2px 5px; font-size: 8px; letter-spacing: 0.12em; }
+  .zone__media .tag { top: 10px; left: 10px; padding: 5px 8px; font-size: 8px; }
+  #about::before, #about::after { display: none; }
+  /* Планета на мобильных — по центру за заголовком «Залетай на Марс» */
+  #booking::before {
+    left: 50%; top: 58px; right: auto; bottom: auto;
+    width: 270px; height: 270px;
+    transform: translateX(-50%);
+    outline-offset: 16px; opacity: 0.64;
+  }
+  #booking .label { color: var(--paper); }
   .zones > .zone:nth-child(2) { border-bottom: 0; }
   .zones > .zone:nth-child(3) { border-top: 1px solid var(--line); }
 
@@ -1285,7 +1535,10 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 /* Мобильное меню */
 .menu {
   position: fixed; inset: 0; z-index: 600;
-  background: var(--ink);
+  background-color: var(--ink);
+  background-image:
+    var(--stars),
+    radial-gradient(90% 55% at 50% 112%, rgba(242, 84, 45, 0.26) 0%, rgba(242, 84, 45, 0) 65%);
   display: flex; flex-direction: column;
   gap: 22px;
   padding: 16px var(--pad-x) 28px;
